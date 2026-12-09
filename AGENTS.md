@@ -127,6 +127,12 @@ This project has no automated tests. Verify changes manually in browser.
 - `@media (prefers-reduced-motion: reduce)` neutralise l'animation `.fade-in`
   pour les utilisateurs qui demandent moins de mouvement — à préserver.
 - Use `var(--transition)` for consistent animations
+- Espacements verticaux : uniquement les `--space-*`.
+- Texte courant justifié avec césure (`hyphens: auto`), jamais sans ; titres,
+  chapeaux et légendes restent alignés à gauche.
+- Toutes les pages intérieures ouvrent de la même façon (`.page-header`,
+  `.pieces-header`, `.faq-header`, `.quote-hero` partagent une règle) :
+  alignées à gauche sur le bord de l'accueil, h1 puis chapeau.
 - **Pas de transition globale.** Il n'existe aucune règle `* { transition: ... }` :
   ce serait une charge inutile pour le navigateur à chaque survol et chaque
   scroll. Seuls quatre sélecteurs précis portent `transition: all
@@ -138,7 +144,7 @@ This project has no automated tests. Verify changes manually in browser.
 ### CSS Variables (reference)
 ```css
 --color-bg: #faf9f7;
---color-bg-alt: #f5f3f0;
+--color-bg-alt: #efebe4;
 --color-text: #2c2c2c;
 --color-text-light: #666;
 --color-accent: #7a6548;
@@ -146,7 +152,9 @@ This project has no automated tests. Verify changes manually in browser.
 --font-primary: 'Newsreader', Georgia, 'Times New Roman', serif;
 --font-secondary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 --max-width: 1000px;
---max-width-wide: 1320px;  /* galerie uniquement */
+--max-width-wide: 1320px;  /* .container et .container-wide : un seul bord gauche */
+--space-1: 12px; --space-2: 24px; --space-3: 48px; --space-4: 96px; --space-5: 144px;
+--measure: 680px;          /* largeur des colonnes de lecture */
 --transition: 0.3s ease;
 ```
 
@@ -156,8 +164,8 @@ This project has no automated tests. Verify changes manually in browser.
   dépendance externe. Chaque page précharge le roman via `<link rel="preload">`.
 - Graisses disponibles : 200 à 800, romain et italique (vraies italiques dessinées)
 - Body: font-weight 350
-- H1: 76px on desktop, letter-spacing -1.5px, line-height 1.02
-- H1 mobile (768px): 42px
+- H1: 42px on desktop, letter-spacing -0.5px, line-height 1.2
+- H1 mobile (768px): 30px
 - H1 small mobile (480px): 28px
 
 ### JavaScript
@@ -188,7 +196,7 @@ This project has no automated tests. Verify changes manually in browser.
 
 ### Header (repeated on all pages)
 - Fixed position with logo, nav, mobile toggle
-- Logo: 45px height, margin-bottom -8px to compensate for logo spacing
+- Logo: monogramme 50px + logotype « Alex / le potier » de même hauteur (42px tablette, 37px mobile)
 - Update `active` class on `.nav-link` for current page
 - Navigation: Accueil, Pièces, À propos, Contact, FAQ, icône Instagram, sélecteur FR/EN
 

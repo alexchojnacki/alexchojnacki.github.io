@@ -27,7 +27,7 @@
    -------------------------------------------------------------------------- */
 :root {
   --color-bg: #faf9f7;
-  --color-bg-alt: #f5f3f0;
+  --color-bg-alt: #efebe4;
   --color-text: #2c2c2c;
   --color-text-light: #666;
   --color-accent: #7a6548;
@@ -37,6 +37,14 @@
   --max-width: 1000px;
   --max-width-wide: 1320px;
   --transition: 0.3s ease;
+  /* Échelle d'espacement : tout écart vertical en est tiré */
+  --space-1: 12px;
+  --space-2: 24px;
+  --space-3: 48px;
+  --space-4: 96px;
+  --space-5: 144px;
+  /* Largeur de lecture des colonnes de texte */
+  --measure: 680px;
 }
 
 *,
@@ -66,7 +74,6 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
-  margin-bottom: 20px;
 }
 
 a {
@@ -128,9 +135,9 @@ ul {
    Typography
    -------------------------------------------------------------------------- */
 h1 {
-  font-size: 64px;
+  font-size: 42px;
   font-weight: 400;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
   line-height: 1.2;
 }
 
@@ -151,13 +158,13 @@ p {
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
-  max-width: var(--max-width);
+  max-width: var(--max-width-wide);
   margin: 0 auto;
   padding: 0 20px;
 }
 
 section {
-  padding: 140px 20px;
+  padding: var(--space-5) 0;
 }
 
 .section-small {
@@ -193,12 +200,11 @@ section {
 }
 
 .logo img {
-  height: 36px;
+  height: 50px;
   width: auto;
   flex-shrink: 0;
   object-fit: contain;
   object-position: center;
-  margin-bottom: 0;
 }
 
 /* Le logotype, repris de la bannière : « Alex » posé sur « le potier ».
@@ -207,13 +213,13 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
+  gap: 5px;
   white-space: nowrap;
 }
 
 .logo-first {
   font-family: var(--font-primary);
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.3px;
@@ -222,7 +228,7 @@ section {
 
 .logo-last {
   font-family: var(--font-secondary);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.22em;
@@ -337,20 +343,15 @@ section {
   max-height: 820px;
   object-fit: cover;
   object-position: center;
-  margin-bottom: 0;
 }
 
 .opening-text {
-  padding: 56px 0 0;
+  padding: var(--space-3) 0 0;
 }
 
 .opening-text h1 {
-  font-size: 42px;
-  font-weight: 400;
-  letter-spacing: -0.5px;
-  line-height: 1.2;
   max-width: 18ch;
-  margin-bottom: 0.9rem;
+  margin-bottom: var(--space-1);
 }
 
 .opening-sub {
@@ -367,12 +368,12 @@ section {
   font-size: clamp(19px, 2vw, 22px);
   line-height: 1.55;
   max-width: 48ch;
-  margin-top: clamp(20px, 2.4vw, 30px);
+  margin-top: var(--space-2);
   color: var(--color-text);
 }
 
 .opening-pieces {
-  padding: 36px 0 0;
+  padding: var(--space-3) 0 0;
 }
 
 .opening-grid {
@@ -384,7 +385,6 @@ section {
 .opening-piece img {
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  margin-bottom: 0;
 }
 
 /* Photo verticale : le recadrage carré remonte pour garder les cols */
@@ -393,7 +393,7 @@ section {
 }
 
 .opening-more {
-  margin-top: 20px;
+  margin-top: var(--space-2);
   font-family: var(--font-secondary);
   font-size: 14px;
   letter-spacing: 1px;
@@ -436,8 +436,8 @@ section {
    -------------------------------------------------------------------------- */
 .manifesto {
   background-color: var(--color-bg-alt);
-  padding: clamp(48px, 6vw, 72px) 0 clamp(36px, 4.5vw, 52px);
-  margin-top: clamp(46px, 6vw, 78px);
+  padding: var(--space-4) 0;
+  margin-top: var(--space-4);
 }
 
 .manifesto-line {
@@ -464,28 +464,25 @@ section {
    Portes (accueil) — les deux suites possibles : comprendre, ou commander
    -------------------------------------------------------------------------- */
 .doors {
-  padding: clamp(28px, 3.5vw, 40px) 0 clamp(52px, 6.5vw, 76px);
+  padding: var(--space-4) 0;
 }
 
+/* Deux colonnes sans cadre : un filet au-dessus suffit à les poser */
 .doors-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background-color: var(--color-border);
-  border: 1px solid var(--color-border);
+  gap: var(--space-3);
 }
 
 .door {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 24px 24px 26px;
-  background-color: var(--color-bg);
-  transition: background-color var(--transition);
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-text);
 }
 
 .door:hover {
-  background-color: var(--color-bg-alt);
   color: inherit;
 }
 
@@ -493,7 +490,7 @@ section {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-1);
   font-family: var(--font-secondary);
   font-size: 12px;
   letter-spacing: 3px;
@@ -502,18 +499,35 @@ section {
 }
 
 .door-label .door-go {
+  font-size: 13px;
   letter-spacing: 1px;
   color: var(--color-accent);
   white-space: nowrap;
+  transition: transform var(--transition);
+}
+
+.door:hover .door-go {
+  transform: translateX(4px);
 }
 
 .door-teaser {
-  font-size: 19px;
+  font-size: clamp(20px, 2vw, 24px);
   line-height: 1.4;
+  max-width: 32ch;
 }
 
-.door-go {
-  font-size: 13px;
+/* Page 404 : deux sorties, côte à côte */
+.not-found {
+  padding: 0 0 var(--space-4);
+}
+
+.not-found h2 {
+  font-size: 24px;
+  margin-bottom: 0;
+}
+
+.not-found .cta {
+  margin-right: var(--space-1);
 }
 
 /* --------------------------------------------------------------------------
@@ -573,43 +587,46 @@ section {
 }
 
 /* --------------------------------------------------------------------------
+   Texte courant justifié — toujours avec la césure, sinon le justifié
+   creuse des trous entre les mots. Les titres, chapeaux et légendes
+   restent alignés à gauche : trop courts pour se justifier proprement.
+   -------------------------------------------------------------------------- */
+.editorial-content p,
+.faq-item p,
+.legal p,
+.legal-list li,
+.contact-process p,
+.contact-info p,
+.contact-reasons p,
+.contact-reasons li {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+
+/* --------------------------------------------------------------------------
    Pieces Page
    -------------------------------------------------------------------------- */
-.pieces-header {
-  text-align: center;
-  max-width: 650px;
-  margin: 0 auto 50px auto;
-  padding: 140px 20px 0 20px;
-}
-
-.pieces-header h1 {
-  margin-bottom: 6px;
-  font-size: 2rem;
-  letter-spacing: -0.5px;
-}
-
-.pieces-header p {
-  line-height: 1.6;
-}
-
 .pieces-note {
-  text-align: center;
-  max-width: 520px;
-  margin: 20px auto 70px auto;
-  padding: 0 20px;
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: 0 20px var(--space-4);
+}
+
+.pieces-note p {
+  max-width: var(--measure);
   line-height: 1.6;
-  opacity: 0.9;
 }
 
 .pieces-cta {
   display: inline-block;
-  margin-top: 14px;
-  text-decoration: none;
+  margin-top: var(--space-1);
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
   font-size: 0.95rem;
   color: var(--color-text);
-  opacity: 1;
+  transition: opacity var(--transition);
 }
 
 .pieces-cta:hover {
@@ -621,15 +638,15 @@ section {
    Le cadrage d'origine reste intact dans la lightbox.
    -------------------------------------------------------------------------- */
 .gallery {
-  padding: 40px 20px 80px;
-  margin-top: 0;
+  padding: 0 20px var(--space-4);
 }
 
+/* Même bord gauche que .container-wide : 1320 px moins ses deux gouttières */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 40px 24px;
-  max-width: var(--max-width-wide);
+  gap: var(--space-3) var(--space-2);
+  max-width: calc(var(--max-width-wide) - 40px);
   margin: 0 auto;
 }
 
@@ -638,11 +655,16 @@ section {
   margin: 0;
 }
 
+/* Le zoom au survol reste dans sa case */
+.gallery-item a {
+  display: block;
+  overflow: hidden;
+}
+
 .gallery-item img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  margin-bottom: 0;
   transition: transform 0.4s ease, opacity var(--transition);
 }
 
@@ -657,7 +679,7 @@ section {
 }
 
 .gallery-caption {
-  margin-top: 12px;
+  margin-top: var(--space-1);
 }
 
 /* L'étiquette : la part répétitive, assumée comme telle */
@@ -681,56 +703,59 @@ section {
 }
 
 /* --------------------------------------------------------------------------
-   Page Header
+   Ouverture des pages intérieures — une seule forme pour toutes,
+   calée sur l'accueil : alignée à gauche, titre de 42 px, chapeau dessous
    -------------------------------------------------------------------------- */
-.page-header {
-  padding: calc(70px + 80px) 20px 80px;
-  text-align: center;
-  background-color: var(--color-bg-alt);
+.page-header,
+.quote-hero,
+.pieces-header,
+.faq-header {
+  padding: calc(70px + var(--space-4)) 0 var(--space-3);
+  text-align: left;
 }
 
-.page-header h1 {
-  margin-bottom: 0.5rem;
-}
-
-.page-header p {
-  color: var(--color-text-light);
-  font-style: italic;
+/* Ces deux-là n'ont pas de .container : la section en tient lieu */
+.pieces-header,
+.faq-header {
+  max-width: var(--max-width-wide);
   margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.page-header h1,
+.quote-hero h1,
+.pieces-header h1,
+.faq-header h1 {
+  max-width: 30ch;
+}
+
+.page-header p,
+.quote-hero p,
+.pieces-header p {
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.55;
+  max-width: 48ch;
+  margin-top: var(--space-2);
+  color: var(--color-text);
+}
+
+.page-header p + p {
+  margin-top: var(--space-1);
+}
+
+.page-header .faq-link {
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-top: 0;
 }
 
 /* --------------------------------------------------------------------------
    Editorial / À propos (style magazine)
    -------------------------------------------------------------------------- */
-.quote-hero {
-  padding: calc(70px + 100px) 20px 100px;
-  background-color: var(--color-bg-alt);
-  text-align: center;
-}
-
-.quote-hero blockquote {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.quote-hero .quote-main {
-  font-size: 42px;
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--color-text);
-  max-width: none;
-  margin-bottom: 1.5rem;
-}
-
-.quote-hero .quote-sub {
-  font-size: 18px;
-  color: var(--color-text-light);
-  line-height: 1.8;
-  max-width: none;
-}
-
 .editorial-section {
-  padding: 80px 20px;
+  padding: var(--space-4) 0;
   background-color: var(--color-bg);
 }
 
@@ -739,8 +764,7 @@ section {
 }
 
 .editorial-content {
-  max-width: 680px;
-  margin: 0 auto;
+  max-width: var(--measure);
 }
 
 .editorial-content h2 {
@@ -750,14 +774,12 @@ section {
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--color-accent);
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-2);
 }
 
 .editorial-content p {
-  margin-bottom: 1.5rem;
-  color: var(--color-text-light);
+  margin-bottom: var(--space-2);
   max-width: none;
-  text-align: justify;
 }
 
 .editorial-content p:last-child {
@@ -769,46 +791,40 @@ section {
   color: var(--color-text);
   font-size: 20px;
   line-height: 1.6;
-  margin-top: 2rem;
+  margin-top: var(--space-3);
 }
 
 .editorial-image {
-  padding: 40px 20px;
+  padding: 0 0 var(--space-4);
   background-color: var(--color-bg);
 }
 
-.editorial-image .container {
+.editorial-image picture {
+  display: block;
   max-width: 500px;
 }
 
 .editorial-image img {
   width: 100%;
   height: auto;
-  margin-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------
    FAQ
    -------------------------------------------------------------------------- */
-.faq-header {
-  text-align: center;
-  margin: 140px auto 30px auto;
-  padding: 0 20px;
-}
-
-.faq-header h1 {
-  font-size: 2rem;
-  letter-spacing: -0.5px;
-}
-
 .faq-container {
-  max-width: 650px;
-  margin: 0 auto 60px auto;
-  padding: 0 20px;
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: 0 20px var(--space-4);
 }
 
-.faq-item {
-  margin-bottom: 28px;
+.faq-item,
+.faq-cta {
+  max-width: var(--measure);
+}
+
+.faq-item + .faq-item {
+  margin-top: var(--space-3);
 }
 
 .faq-item h2 {
@@ -818,14 +834,12 @@ section {
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--color-accent);
-  margin-bottom: 10px;
+  margin-bottom: var(--space-1);
 }
 
 .faq-item p {
   line-height: 1.6;
-  opacity: 0.9;
-  margin-bottom: 0.5rem;
-  text-align: justify;
+  margin-bottom: var(--space-1);
 }
 
 .faq-item p:last-child {
@@ -833,31 +847,25 @@ section {
 }
 
 .faq-cta {
-  text-align: center;
-  margin-top: 50px;
-  padding-top: 30px;
-  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-text);
 }
 
 .faq-cta p {
-  margin-bottom: 12px;
-  opacity: 0.9;
+  margin-bottom: var(--space-1);
 }
 
 /* --------------------------------------------------------------------------
    Contact
    -------------------------------------------------------------------------- */
 .contact {
-  padding: 120px 20px;
+  padding: var(--space-4) 0;
 }
 
 /* Déroulé d'une commande, au-dessus du formulaire */
 .contact-process {
-  padding: 100px 20px 0;
-}
-
-.contact-process .container {
-  max-width: var(--max-width);
+  padding: var(--space-3) 0 0;
 }
 
 .contact-process h2 {
@@ -866,13 +874,12 @@ section {
 }
 
 .contact-process p {
-  max-width: 62ch;
-  color: var(--color-text-light);
-  margin-bottom: 1.5rem;
+  max-width: var(--measure);
+  margin-bottom: var(--space-2);
 }
 
 .contact-process + .contact {
-  padding-top: 60px;
+  padding-top: var(--space-3);
 }
 
 /* Motifs de contact, en tête de la colonne du formulaire */
@@ -886,37 +893,22 @@ section {
 }
 
 .contact-reasons p {
-  color: var(--color-text-light);
   margin-bottom: 0.75rem;
 }
 
 .contact-reasons ul {
   margin: 0;
   padding-left: 1.2rem;
-  color: var(--color-text-light);
 }
 
 .contact-reasons li {
   margin-bottom: 0.5rem;
 }
 
-/* Texte justifié sur la page contact, avec césure pour éviter les lézardes */
-.contact-process p,
-.contact-info p,
-.contact-reasons p,
-.contact-reasons li {
-  text-align: justify;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  hyphenate-limit-chars: 6 3 3;
-}
-
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
-  gap: 80px;
-  max-width: var(--max-width);
-  margin: 0 auto;
+  gap: var(--space-4);
 }
 
 .contact-info h2 {
@@ -925,8 +917,7 @@ section {
 }
 
 .contact-info p {
-  color: var(--color-text-light);
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-2);
 }
 
 .contact-social {
@@ -1013,8 +1004,10 @@ section {
   height: 100%;
   background-color: rgba(0, 0, 0, 0.95);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   z-index: 1000;
   opacity: 0;
   visibility: hidden;
@@ -1028,8 +1021,25 @@ section {
 
 .lightbox-image {
   max-width: 90%;
-  max-height: 90%;
+  max-height: calc(100vh - 200px);
   object-fit: contain;
+}
+
+/* La légende de la galerie, reprise sous l'image agrandie */
+.lightbox-meta {
+  width: 90%;
+  max-width: 640px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lightbox-meta .caption-spec,
+.lightbox-meta .caption-note {
+  color: inherit;
+}
+
+.lightbox-meta .caption-note {
+  font-size: 15px;
 }
 
 .lightbox-close,
@@ -1070,13 +1080,10 @@ section {
 }
 
 .lightbox-counter {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  color: white;
+  margin-top: var(--space-1);
+  color: rgba(255, 255, 255, 0.6);
   font-family: var(--font-secondary);
-  font-size: 14px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 
@@ -1146,9 +1153,11 @@ section {
    Legal
    -------------------------------------------------------------------------- */
 .legal {
-  padding: 80px 20px 120px;
-  max-width: var(--max-width);
-  margin: 0 auto;
+  padding: 0 0 var(--space-4);
+}
+
+.legal .container > * {
+  max-width: var(--measure);
 }
 
 .legal h2 {
@@ -1160,8 +1169,6 @@ section {
 .legal p {
   color: var(--color-text);
   margin-bottom: 1rem;
-  text-align: justify;
-  max-width: none;
 }
 
 .legal a {
@@ -1246,9 +1253,8 @@ section {
    précède : ce n'est pas une nouvelle section, c'est le silence qui continue
    après la dernière phrase, puis une sortie discrète. */
 .editorial-outro {
-  background-color: var(--color-bg-alt);
-  padding: clamp(56px, 8vw, 104px) 20px clamp(44px, 5vw, 68px);
-  text-align: center;
+  background-color: var(--color-bg);
+  padding: var(--space-4) 0 var(--space-3);
   font-family: var(--font-secondary);
   font-size: 14px;
   letter-spacing: 1px;
@@ -1259,7 +1265,7 @@ section {
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
   h1 {
-    font-size: 34px;
+    font-size: 30px;
   }
 
   h2 {
@@ -1267,7 +1273,14 @@ section {
   }
 
   section {
-    padding: 80px 20px;
+    padding: var(--space-4) 0;
+  }
+
+  .page-header,
+  .quote-hero,
+  .pieces-header,
+  .faq-header {
+    padding-top: calc(60px + var(--space-3));
   }
 
   .header .container {
@@ -1279,15 +1292,15 @@ section {
   }
 
   .logo img {
-    height: 30px;
+    height: 42px;
   }
 
   .logo-first {
-    font-size: 18px;
+    font-size: 24px;
   }
 
   .logo-last {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 0.2em;
   }
 
@@ -1345,14 +1358,6 @@ section {
     max-height: none;
   }
 
-  .opening-text {
-    padding-top: 60px;
-  }
-
-  .opening-text h1 {
-    font-size: 30px;
-  }
-
   .opening-grid {
     gap: 10px;
   }
@@ -1363,37 +1368,25 @@ section {
 
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px 16px;
+    gap: var(--space-2) 16px;
   }
 
   .doors-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-2);
   }
 
   .manifesto-line {
     max-width: none;
   }
 
-  .quote-hero blockquote p,
-  .quote-hero .quote-main {
-    font-size: 28px;
-  }
-
   .editorial-section {
-    padding: 60px 20px;
-  }
-
-  .contact-process {
-    padding: 60px 20px 0;
-  }
-
-  .contact-process + .contact {
-    padding-top: 40px;
+    padding: var(--space-3) 0;
   }
 
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: var(--space-3);
   }
 
   .footer-content {
@@ -1417,7 +1410,7 @@ section {
    -------------------------------------------------------------------------- */
 @media (max-width: 480px) {
   .logo img {
-    height: 26px;
+    height: 37px;
   }
 
   .opening-grid {
@@ -1425,11 +1418,11 @@ section {
   }
 
   .logo-first {
-    font-size: 16px;
+    font-size: 22px;
   }
 
   .logo-last {
-    font-size: 7.5px;
+    font-size: 10px;
     letter-spacing: 0.18em;
   }
 

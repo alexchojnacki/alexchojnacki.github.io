@@ -60,10 +60,14 @@ function initLightbox() {
   // Éléments focusables dans la lightbox (pour le focus trap)
   const focusableElements = [closeBtn, prevBtn, nextBtn];
 
-  // Créer le compteur d'images
+  // Sous l'image : la légende de la vignette, puis le compteur
+  const meta = document.createElement('div');
+  meta.className = 'lightbox-meta';
+  const caption = document.createElement('div');
   const counter = document.createElement('div');
   counter.className = 'lightbox-counter';
-  lightbox.appendChild(counter);
+  meta.append(caption, counter);
+  lightbox.appendChild(meta);
 
   let currentIndex = 0;
   let triggerElement = null;
@@ -124,8 +128,13 @@ function initLightbox() {
 
   // Navigation
   function showImage(index) {
+    const item = galleryItems[index];
+    const thumb = item.querySelector('img');
+    const figcaption = item.closest('figure')?.querySelector('figcaption');
+
     lightboxImage.src = images[index];
-    lightboxImage.alt = `Création céramique ${index + 1}`;
+    lightboxImage.alt = thumb ? thumb.alt : '';
+    caption.replaceChildren(...(figcaption ? Array.from(figcaption.childNodes, node => node.cloneNode(true)) : []));
     counter.textContent = `${index + 1} / ${images.length}`;
   }
 
@@ -197,25 +206,23 @@ function initScrollAnimations() {
 
   // Sélecteurs des éléments à animer
   const selectors = [
-    '.opening-text',
     '.opening-piece',
     '.manifesto-line',
     '.door',
-    '.pieces-header',
     '.gallery-item',
     '.pieces-note',
-    '.quote-hero blockquote',
     '.editorial-content',
     '.editorial-image',
-    '.faq-header',
     '.faq-item',
     '.faq-cta',
     '.contact-info',
-    '.contact-form',
-    '.page-header'
+    '.contact-form'
   ];
 
-  const elements = document.querySelectorAll(selectors.join(', '));
+  // Ce qui est déjà à l'écran au chargement s'affiche tout de suite :
+  // seul ce qui arrive en défilant apparaît en fondu.
+  const elements = Array.from(document.querySelectorAll(selectors.join(', ')))
+    .filter(el => el.getBoundingClientRect().top > window.innerHeight);
   if (elements.length === 0) return;
 
   // Ajouter la classe fade-in sur chaque élément
