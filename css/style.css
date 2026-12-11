@@ -595,8 +595,8 @@ section {
 .faq-item p,
 .legal p,
 .legal-list li,
-.contact-process p,
-.contact-info p,
+.contact-aside p,
+.contact-steps li,
 .contact-reasons p,
 .contact-reasons li {
   text-align: justify;
@@ -860,26 +860,7 @@ section {
    Contact
    -------------------------------------------------------------------------- */
 .contact {
-  padding: var(--space-4) 0;
-}
-
-/* Déroulé d'une commande, au-dessus du formulaire */
-.contact-process {
-  padding: var(--space-3) 0 0;
-}
-
-.contact-process h2 {
-  font-size: 28px;
-  margin-bottom: 1.5rem;
-}
-
-.contact-process p {
-  max-width: var(--measure);
-  margin-bottom: var(--space-2);
-}
-
-.contact-process + .contact {
-  padding-top: var(--space-3);
+  padding: 0 0 var(--space-4);
 }
 
 /* Motifs de contact, en tête de la colonne du formulaire */
@@ -907,17 +888,50 @@ section {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: 1.4fr 1fr;
   gap: var(--space-4);
+  align-items: start;
 }
 
-.contact-info h2 {
+/* Colonne d'appui : déroulé d'une commande, puis l'atelier */
+.contact-aside h2 {
   font-size: 28px;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-2);
 }
 
-.contact-info p {
+.contact-aside h2 ~ h2 {
+  margin-top: var(--space-3);
+}
+
+.contact-aside p {
   margin-bottom: var(--space-2);
+}
+
+.contact-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+.contact-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: var(--space-1);
+}
+
+.contact-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.contact-steps strong {
+  font-weight: 500;
 }
 
 .contact-social {
@@ -1237,7 +1251,8 @@ section {
   color: var(--color-text-light);
 }
 
-.faq-link {
+.faq-link,
+.contact-maps-link {
   color: var(--color-accent);
   margin-top: 1rem;
   display: inline-block;
